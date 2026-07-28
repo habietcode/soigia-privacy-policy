@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chính sách quyền riêng tư — Soi Giá</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.7; color: #1e293b; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 19px; margin-top: 32px; }
+    code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+    ul { padding-left: 22px; }
+    .updated { color: #64748b; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Chính sách quyền riêng tư — Soi Giá</h1>
+  <p class="updated">Cập nhật lần cuối: 28/07/2026</p>
+
+  <p>Tiện ích <strong>Soi Giá</strong> ("chúng tôi") giúp người dùng xem lịch sử giá, phát hiện giảm giá ảo, theo dõi giá và hỏi trợ lý AI trên Shopee/Lazada. Tài liệu này mô tả dữ liệu tiện ích xử lý và cách xử lý.</p>
+
+  <h2>1. Dữ liệu tiện ích thu thập</h2>
+  <ul>
+    <li><strong>Mã cài đặt ngẫu nhiên</strong> (<code>install id</code>): một chuỗi UUID sinh ngẫu nhiên, dùng để đếm hạn mức gọi AI mỗi ngày. Không kèm bất kỳ thông tin cá nhân nào.</li>
+    <li><strong>Danh sách sản phẩm theo dõi</strong> và <strong>cài đặt</strong>: lưu <em>trên máy bạn</em> qua <code>chrome.storage.local</code>. Không gửi lên máy chủ.</li>
+  </ul>
+
+  <h2>2. Dữ liệu gửi đi khi bạn dùng tính năng</h2>
+  <ul>
+    <li><strong>Lịch sử giá</strong> và <strong>khuyến mãi</strong>: tiện ích gửi mã sản phẩm (shopid, itemid, nền tảng) tới máy chủ trung gian của chúng tôi để lấy dữ liệu giá.</li>
+    <li><strong>Tóm tắt đánh giá bằng AI</strong>: khi bạn bấm tổng hợp, các đánh giá công khai của sản phẩm được gửi tới máy chủ trung gian rồi chuyển tới Google Gemini để tạo bản tóm tắt.</li>
+    <li><strong>Trợ lý AI</strong>: câu hỏi bạn nhập và ngữ cảnh sản phẩm đang xem được gửi tới máy chủ trung gian rồi tới Google Gemini để trả lời.</li>
+  </ul>
+  <p>Mọi request ra ngoài đều đi qua một máy chủ trung gian (Cloudflare Worker) của chúng tôi. Tiện ích không gọi thẳng tới các nguồn dữ liệu bên thứ ba.</p>
+
+  <h2>3. Bên thứ ba</h2>
+  <ul>
+    <li><strong>Cloudflare Workers</strong> — máy chủ trung gian xử lý và chuyển tiếp request.</li>
+    <li><strong>Google Gemini API</strong> — tạo tóm tắt đánh giá và câu trả lời trợ lý.</li>
+  </ul>
+
+  <h2>4. Tiện ích KHÔNG làm</h2>
+  <ul>
+    <li>Không yêu cầu đăng nhập, không thu thập mật khẩu, email hay thông tin thanh toán.</li>
+    <li>Không đọc, thu thập hay bán lịch sử duyệt web của bạn.</li>
+    <li>Không theo dõi bạn trên các trang ngoài Shopee/Lazada.</li>
+    <li>Không dùng dữ liệu cho quảng cáo.</li>
+  </ul>
+
+  <h2>5. Lưu trữ và xóa dữ liệu</h2>
+  <p>Danh sách theo dõi và cài đặt nằm trên máy bạn. Gỡ tiện ích là xóa toàn bộ dữ liệu này. Bản tóm tắt AI được máy chủ trung gian cache tạm thời để phản hồi nhanh, tự hết hạn sau một thời gian ngắn.</p>
+
+  <h2>6. Liên hệ</h2>
+  <p>Mọi thắc mắc về quyền riêng tư, liên hệ: <strong>habietcode@gmail.com</strong>.</p>
+</body>
+</html>
