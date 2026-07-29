@@ -22,14 +22,16 @@
   <h2>1. Dữ liệu tiện ích thu thập</h2>
   <ul>
     <li><strong>Mã cài đặt ngẫu nhiên</strong> (<code>install id</code>): một chuỗi UUID sinh ngẫu nhiên, dùng để đếm hạn mức gọi AI mỗi ngày. Không kèm bất kỳ thông tin cá nhân nào.</li>
+    <li><strong>Địa chỉ IP</strong>: máy chủ trung gian nhận địa chỉ IP như mọi request HTTP thông thường, chỉ dùng dự phòng để giới hạn tần suất gọi khi thiếu mã cài đặt, không lưu lâu dài, không dùng để định danh hay theo dõi người dùng.</li>
     <li><strong>Danh sách sản phẩm theo dõi</strong> và <strong>cài đặt</strong>: lưu <em>trên máy bạn</em> qua <code>chrome.storage.local</code>. Không gửi lên máy chủ.</li>
   </ul>
 
   <h2>2. Dữ liệu gửi đi khi bạn dùng tính năng</h2>
   <ul>
     <li><strong>Lịch sử giá</strong> và <strong>khuyến mãi</strong>: tiện ích gửi mã sản phẩm (shopid, itemid, nền tảng) tới máy chủ trung gian của chúng tôi để lấy dữ liệu giá.</li>
+    <li><strong>Nội dung trang sản phẩm</strong>: tên, ảnh, giá, đánh giá và mã giảm giá hiển thị công khai trên trang sản phẩm Shopee/Lazada bạn đang xem, đọc để hiển thị các tính năng của tiện ích.</li>
     <li><strong>Tóm tắt đánh giá bằng AI</strong>: khi bạn bấm tổng hợp, các đánh giá công khai của sản phẩm được gửi tới máy chủ trung gian rồi chuyển tới Google Gemini để tạo bản tóm tắt.</li>
-    <li><strong>Trợ lý AI</strong>: câu hỏi bạn nhập và ngữ cảnh sản phẩm đang xem được gửi tới máy chủ trung gian rồi tới Google Gemini để trả lời.</li>
+    <li><strong>Trợ lý AI</strong>: câu hỏi và tin nhắn trò chuyện bạn nhập, cùng ngữ cảnh sản phẩm đang xem, được gửi tới máy chủ trung gian rồi tới Google Gemini để trả lời.</li>
   </ul>
   <p>Mọi request ra ngoài đều đi qua một máy chủ trung gian (Cloudflare Worker) của chúng tôi. Tiện ích không gọi thẳng tới các nguồn dữ liệu bên thứ ba.</p>
 
